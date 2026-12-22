@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Météo actuelle et prévisions à 5 jours pour les villes du Souss-Massa.">
+  <title>Météo du Souss — Votre météo locale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Météo du Souss, accueil">
+      <span class="brand-mark">☀</span>
+      <span>MÉTÉO<span class="brand-light"> DU SOUSS</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-dot"></span>
+      <span class="live-label">DONNÉES EN DIRECT</span>
+      <span class="top-date" id="todayLabel">Chargement…</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MAROC · RÉGION SOUSS-MASSA</p>
+        <h1>Le temps qu’il fait,<br><span>près de chez vous.</span></h1>
+        <p class="intro-copy">La météo locale et les prévisions pour les prochains jours.</p>
+      </div>
+      <div class="sun-art" aria-hidden="true"><span>☀</span></div>
+    </section>
+
+    <section class="city-section" aria-label="Choisir une ville">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">VOTRE RÉGION</p>
+          <h2>Choisir une ville</h2>
+        </div>
+        <span class="section-note">4 villes du Souss-Massa</span>
+      </div>
+      <div class="city-list" id="cityButtons">
+        <button class="city-button active" data-city="Belfaa">🌴 <span>Belfaa</span></button>
+        <button class="city-button" data-city="Agadir">🌊 <span>Agadir</span></button>
+        <button class="city-button" data-city="Tiznit">🏝️ <span>Tiznit</span></button>
+        <button class="city-button" data-city="Taroudant">🌿 <span>Taroudant</span></button>
+      </div>
+      <form class="search-form" id="searchForm">
+        <label class="sr-only" for="citySearch">Rechercher une ville</label>
+        <span class="search-icon">⌕</span>
+        <input id="citySearch" type="search" placeholder="Rechercher une autre ville…" autocomplete="off">
+        <button type="submit">Rechercher</button>
+      </form>
+      <p class="search-hint" id="searchHint">Astuce : recherchez une ville avec le service de géocodage Open-Meteo.</p>
+    </section>
+
+    <section class="status-message" id="statusMessage" role="status" aria-live="polite">
+      <span class="spinner"></span><span>Chargement des données météo…</span>
+    </section>
+
+    <section id="weatherContent" class="weather-content" hidden>
+      <section class="current-card" id="currentCard">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow light-eyebrow">MÉTÉO ACTUELLE</p>
+            <h2 id="currentCity">Belfaa</h2>
+            <p class="current-date" id="currentDate">Aujourd’hui</p>
+          </div>
+          <button class="favorite-button" id="favoriteButton" type="button" aria-label="Ajouter aux favoris"
+            title="Ajouter aux favoris">☆</button>
+        </div>
+        <div class="current-main">
+          <div class="temperature-wrap">
+            <div class="weather-emoji" id="currentIcon">☀️</div>
+            <div>
+              <div class="temperature"><span id="currentTemp">--</span><sup>°C</sup></div>
+              <p class="weather-description" id="currentDescription">Temps clair</p>
+            </div>
+          </div>
+          <div class="current-details">
+            <div class="detail-item"><span class="detail-icon">💧</span>
+              <div><small>HUMIDITÉ</small><strong id="humidity">-- %</strong></div>
+            </div>
+            <div class="detail-item"><span class="detail-icon">💨</span>
+              <div><small>VENT</small><strong id="wind">-- km/h</strong></div>
+            </div>
+            <div class="detail-item"><span class="detail-icon">🌡️</span>
+              <div><small>RESSENTI</small><strong id="feelsLike">--</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="current-footer"><span><i class="live-dot"></i> Mis à jour à l’instant</span><span
+            id="coordinates"></span></div>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading forecast-heading">
+          <div>
+            <p class="eyebrow">UN ŒIL SUR LA SUITE</p>
+            <h2>Prévisions à 5 jours</h2>
+          </div>
+          <span class="section-note">Max. / Min.</span>
+        </div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <p class="eyebrow">LOCALISATION</p>
+            <h3 id="locationName">Belfaa, Maroc</h3>
+            <p>Prévisions météorologiques locales.</p>
+          </div>
+        </div>
+        <div class="info-card favorite-info">
+          <div class="info-icon">☆</div>
+          <div class="favorite-text">
+            <p class="eyebrow">MES FAVORIS</p>
+            <h3>Vos villes préférées</h3>
+            <div id="favoritesList" class="favorites-list">Aucune ville favorite pour le moment.</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Météo du Souss</span>
+      <span>Données météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+      <span>Conçu pour le Souss-Massa ☀</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
